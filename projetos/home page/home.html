@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+  <div class="logo">
+    <img class="brand" src="cubo.png" alt="">
+    <h1>Brand</h1>
+  </div>
+
+  <button id="btnMenu" class="btn-menu">☰</button>
+
+  <nav id="menu">
+    <ul class="nav">
+      <li><button id="btnTema" class="btn-tema">🌙</button></li>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="about.html">Sobre</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="contact.html">Contato</a></li>
+      <li><a class="black" href="get-started.html">Comece agora</a></li>
+    </ul>
+  </nav>
+</header>
+    <hr>
+    <main>
+        <section>
+            <h2 class="aparecer">Bem vindo</h2>
+            <p id="hora" class="aparecer">Hora</p>
+
+                    </section>
+            <section id="principal" class="aparecer">
+                <h2>Construa seu próximo projeto com simplicidade</h2>
+                <p>Um wireframe limpo e minimalista, projetado para iniciantes aprenderem os fundamentos de layout e estrutura web.</p>
+                <div class="btn"><button class="black">Primeira Ação</button> <button>Veja mais</button></div>
+            <picture class="imagem-card">
+  <img class="developer-image" src="web-developer-skills.jpg" alt="Desenvolvedor Web">
+            </picture>
+            </section>
+            <section class="features">
+                <h3>Principais Características</h3>
+                <div class="coretrue">
+                    <div class="core">
+                        <picture class="core">
+                            <img class="cubo" src="cubo.png" alt="Cubo">
+                        </picture>
+                        <h4>Arquitetura Limpa</h4>
+                        <p>Estrutura de código organizada, fácil de seguir e modificar para qualquer nível de habilidade.</p>
+                    </div>
+                    <div class="core">
+                        <picture class="core">
+                            <img class="core" src="design.png" alt="Design Responsivo">
+                        </picture>
+                        <h4>Design Responsivo</h4>
+                        <p>Layout adaptável que funciona perfeitamente em dispositivos móveis, tablets e desktops.</p>
+                    </div>
+                    <div class="core">
+                        <picture class="core">
+                            <img class="core" src="rapido.png" alt="Performance Rápida">
+                        </picture>
+                        <h4>Performance Rápida</h4>
+                        <p>Optimizado para carregar rapidamente, mesmo em conexões mais lentas.</p>
+                    </div>
+                </div>
+                <hr>
+                <div class="Projeto">
+                    <div class="bigprojeto">
+                        <picture class="imagem-card">
+  <img class="prg" src="what-are-the-5-methods-of-coding.jpg" alt="Projeto">
+                        </picture>
+                        <div class="miniprojeto">
+                            <h3 class="projeto">Sobre o Projeto</h3>
+                            <p class="projeto">Este projeto é um exemplo de um layout simples e eficaz, ideal para iniciantes que desejam aprender os fundamentos do desenvolvimento web. Ele inclui uma estrutura clara, design responsivo e desempenho otimizado para garantir uma experiência de usuário agradável.</p>
+                            <button class="projeto">Leia nossa História</button>
+                        </div>
+                                        </div>
+                    </div>
+            </section>
+            <section class="building">
+                <h2 class="building">Pronto para começar?</h2>
+                <p class="building">Junte-se a milhares de usuários satisfeitos e comece a construir seu próximo projeto hoje!</p>
+                <div class="building"><button class="building">Comece agora</button></div>
+            </section>
+            <footer>
+                <div class="bigfooter">
+                    <div class="footer">
+                        <div class="footer2"><img class="footer" src="cubo.png" alt="Cubo"><h5>Brand</h5></div>
+                        <p>Simplificando a web sempre. Construindo o futuro.</p>
+                    </div>
+                    <div class="footer">
+                        <ul>
+                            <li><strong>Produto</strong></li>
+                            <li><a href="#">Features</a></li>
+                            <li><a href="#">Preços</a></li>
+                            <li><a href="#">Tutoriais</a></li>
+                            <li><a href="#">Recursos</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer">
+                        <ul>
+                            <li><strong>Empresa</strong></li>
+                            <li><a href="#">Sobre nós</a></li>
+                            <li><a href="#">Carreiras</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Contato</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer">
+                        <ul>
+                            <li><strong>Social</strong></li>
+                            <li><a href="#">X</a></li>
+                            <li><a href="#">GitHub</a></li>
+                            <li><a href="#">Linkedin</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <hr>
+                <p class="footer">&copy; 2026 Brand. Todos os direitos reservados.</p>
+            </footer>
+    </main>
+    <script>
+  function atualizarHora() {
+    const p = document.getElementById("hora");
+
+    const agora = new Date();
+    const hora = agora.getHours();
+    const minutos = agora.getMinutes();
+
+    const minFormatado = minutos < 10 ? "0" + minutos : minutos;
+
+    let mensagem = `Agora são ${hora}:${minFormatado}.`;
+
+    if (hora < 5) {
+      mensagem += " Boa madrugada 🌙";
+    } else if (hora < 12) {
+      mensagem += " Bom dia ☀️";
+    } else if (hora < 18) {
+      mensagem += " Boa tarde 🌤️";
+    } else {
+      mensagem += " Boa noite 🌙";
+    }
+
+    p.textContent = mensagem;
+  }
+
+  atualizarHora();
+  setInterval(atualizarHora, 1000);
+
+  const botao = document.getElementById("btnMenu");
+  const menu = document.getElementById("menu");
+
+  let menuAberto = false;
+
+  botao.addEventListener("click", function () {
+    if (menuAberto === false) {
+      menu.classList.add("ativo");
+      botao.textContent = "✕";
+      menuAberto = true;
+    } else {
+      menu.classList.remove("ativo");
+      botao.textContent = "☰";
+      menuAberto = false;
+    }
+  });
+
+  const links = document.querySelectorAll("#menu a");
+
+links.forEach(link => {
+  link.addEventListener("click", () => {
+    menu.classList.remove("ativo");
+    botao.textContent = "☰";
+  });
+});
+
+const btnTema = document.getElementById("btnTema");
+
+btnTema.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    btnTema.textContent = "☀️";
+  } else {
+    btnTema.textContent = "🌙";
+  }
+});
+</script>
+</body>
+</html>

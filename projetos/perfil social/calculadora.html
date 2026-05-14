@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(1, 222, 130, 0.15), transparent 35%),
+        #020e0e;
+      font-family: 'Montserrat', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 450px;
+    }
+
+    .calculadora {
+      background: rgba(1, 26, 26, 0.95);
+      border: 1px solid #05614b;
+      border-radius: 28px;
+      padding: 35px;
+      box-shadow: 0 25px 80px rgba(1, 222, 130, 0.15);
+      animation: aparecer 0.5s ease;
+    }
+
+    .calculadora h1 {
+      font-size: 32px;
+      text-align: center;
+      margin-bottom: 10px;
+      color: #d5e9e2;
+    }
+
+    .calculadora p.subtitulo {
+      text-align: center;
+      color: #b8c9c4;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input {
+      background: #020e0e;
+      border: 1px solid #05614b;
+      border-radius: 14px;
+      padding: 16px;
+      color: white;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #01de82;
+      box-shadow: 0 0 18px rgba(1, 222, 130, 0.25);
+      transform: scale(1.02);
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+}
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: #01de82;
+      color: #020e0e;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(1, 222, 130, 0.3);
+      background: white;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #resultado {
+      margin-top: 25px;
+      min-height: 55px;
+      padding: 15px;
+      border-radius: 14px;
+      background: #020e0e;
+      border: 1px solid #05614b;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .resultado-sucesso {
+      color: #01de82;
+      border-color: #01de82 !important;
+      box-shadow: 0 0 18px rgba(1, 222, 130, 0.2);
+    }
+
+    .resultado-erro {
+      color: #ff5c5c;
+      border-color: #ff5c5c !important;
+      box-shadow: 0 0 18px rgba(255, 92, 92, 0.2);
+    }
+
+    .aparecer {
+      animation: aparecer 0.3s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .calculadora {
+        padding: 25px;
+      }
+
+      .calculadora h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <section class="calculadora">
+      <h1>Calculadora Tuff</h1>
+      <p class="subtitulo">Some dois valores de forma braba.</p>
+
+      <div class="inputs">
+        <input type="number" id="valor1" placeholder="Digite o primeiro valor">
+        <input type="number" id="valor2" placeholder="Digite o segundo valor">
+      </div>
+
+      <button id="btnSomar">Somar</button>
+
+      <p id="resultado">Resultado aparecerá aqui</p>
+    </section>
+  </main>
+
+  <script>
+    const botao = document.getElementById("btnSomar");
+    const resultadoTexto = document.getElementById("resultado");
+
+    botao.addEventListener("click", somar);
+
+    function somar() {
+      let valor1 = document.getElementById("valor1").value;
+      let valor2 = document.getElementById("valor2").value;
+
+      resultadoTexto.classList.remove("resultado-sucesso", "resultado-erro", "aparecer");
+
+      if (valor1 === "" || valor2 === "") {
+        resultadoTexto.textContent = "Preencha os dois campos!";
+        resultadoTexto.classList.add("resultado-erro", "aparecer");
+        return;
+      }
+
+      valor1 = Number(valor1);
+      valor2 = Number(valor2);
+
+      let resultado = valor1 + valor2;
+
+      resultadoTexto.textContent = `O resultado da soma é: ${resultado}`;
+      resultadoTexto.classList.add("resultado-sucesso", "aparecer");
+    }
+  </script>
+</body>
+</html>

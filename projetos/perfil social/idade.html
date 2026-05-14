@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Idade</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(1, 222, 130, 0.18), transparent 35%),
+    #020e0e;
+  font-family: 'Montserrat', sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+main {
+  width: 100%;
+  max-width: 520px;
+}
+
+.idade {
+  background: rgba(1, 26, 26, 0.95);
+  border: 1px solid #05614b;
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 25px 80px rgba(1, 222, 130, 0.16);
+  animation: aparecer 0.5s ease;
+  backdrop-filter: blur(10px);
+}
+
+.ano {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+p {
+  color: #d7e2df;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+
+input[type="number"] {
+  width: 100%;
+  background: #020e0e;
+  border: 1px solid #05614b;
+  border-radius: 14px;
+  padding: 16px;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"]:focus {
+  border-color: #01de82;
+  box-shadow: 0 0 18px rgba(1, 222, 130, 0.25);
+  transform: scale(1.02);
+}
+
+input[type="radio"] {
+  accent-color: #01de82;
+  margin: 0 6px 0 14px;
+}
+
+label {
+  color: white;
+  cursor: pointer;
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+input[type="button"] {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  background: #01de82;
+  color: #020e0e;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 20px;
+}
+
+input[type="button"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(1, 222, 130, 0.3);
+  background: white;
+}
+
+input[type="button"]:active {
+  transform: scale(0.97);
+}
+
+#res {
+  margin-top: 26px;
+  padding: 18px;
+  min-height: 60px;
+  background: #020e0e;
+  border: 1px solid #05614b;
+  border-radius: 16px;
+  color: #d7e2df;
+  text-align: center;
+  line-height: 26px;
+}
+
+.aparecer {
+  animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sexo {
+  margin-top: 22px;
+  background: #020e0e;
+  border: 1px solid #05614b;
+  border-radius: 14px;
+  padding: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.idade h1 {
+  text-align: center;
+  color: #01de82;
+  font-size: 28px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: #b8c9c4;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.sexo {
+  margin-top: 22px;
+  background: #020e0e;
+  border: 1px solid #05614b;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+@media (max-width: 480px) {
+  .idade {
+    padding: 26px;
+  }
+
+  .idade::before {
+    font-size: 24px;
+  }
+
+  .sucesso {
+  color: #01de82;
+}
+
+.erro {
+  color: #ff5c5c;
+}
+}
+  </style>
+</head>
+
+<body>
+  <main>
+    <section>
+      <div class="idade">
+        <h1>Verificador de Idade</h1>
+        <p class="subtitulo">Descubra sua idade com base no ano de nascimento.</p>
+        <div class="ano">
+          <p>Ano de nascimento</p>
+          <input type="number" name="txtano" id="txtano" min="0" placeholder="Ex: 1990">
+        </div>
+        <div class="sexo">
+        <span>Sexo</span>
+
+         <input type="radio" name="radsex" id="masc" checked>
+         <label for="masc">Masculino</label>
+
+         <input type="radio" name="radsex" id="fem">
+         <label for="fem">Feminino</label>   
+</div>
+        <input type="button" value="Verificar Idade" onclick="verificar()">
+        <div id="res">Preencha os campos acima para verificar sua idade.</div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js">
+  </script>
+</body>
+</html>
